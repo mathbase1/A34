@@ -1,0 +1,1753 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A34 [Internal Bank Code] – Nth term linear (arithmetic sequences; ascending or descending; positive/negative difference)</title>
+<style>
+:root{
+  --ink:#0f172a;
+  --muted:#64748b;
+  --blue:#2563eb;
+  --bg:#f8fafc;
+  --panel:#ffffff;
+  --border:#dbe2ea;
+  --good:#15803d;
+  --bad:#b91c1c;
+  --partial:#b45309;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--border);z-index:10}
+.header-inner{max-width:1180px;margin:0 auto;padding:14px 18px}
+.header-inner h1{margin:0 0 4px;font-size:1.35rem}
+.header-inner p{margin:0;color:var(--muted)}
+main{max-width:1180px;margin:18px auto 48px;padding:0 18px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:0 1px 0 rgba(15,23,42,.03)}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.toolbar label{font-weight:700}
+.toolbar select,.toolbar button{font:inherit}
+.toolbar select{padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:#fff;color:var(--ink)}
+.toolbar .counter{margin-left:auto;color:var(--muted);font-weight:700}
+button{border:1px solid var(--border);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:700}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+button.secondary{background:#eef2ff;border-color:#c7d2fe;color:#1e3a8a}
+button:hover{filter:brightness(.98)}
+button:disabled{opacity:.5;cursor:not-allowed;filter:none}
+
+#questionHost{display:grid;gap:14px}
+.question-head{padding-bottom:6px;border-bottom:1px solid var(--border);margin-bottom:4px}
+.question-head h2{margin:0 0 6px;font-size:1.25rem}
+.badge{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:#eef2ff;border:1px solid #c7d2fe;color:#1e3a8a;font-size:.88rem;font-weight:800}
+.variant-badge{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:#ecfdf5;border:1px solid #bbf7d0;color:#166534;font-size:.88rem;font-weight:800}
+
+.section-card{border:1px solid var(--border);border-radius:16px;padding:14px;background:#fcfdff}
+.section-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.section-label{font-weight:900;color:#1e3a8a}
+.section-total{font-weight:900;color:#15803d}
+.section-intro{display:grid;gap:8px;margin:6px 0 10px}
+.section-intro .prompt-line{margin:0}
+.prompt-line{margin:6px 0}
+.exam-sequence,.exam-rule,.exam-context{font-size:1.18rem;padding:10px 12px;background:#fff;border:1px solid var(--border);border-radius:12px;font-weight:850}
+.exam-rule{display:inline-block;min-width:180px;text-align:center}
+.exam-context{font-weight:600}
+.two-sequence{display:grid;gap:8px}
+.two-sequence .exam-sequence{font-weight:800}
+.subtask-card{border-top:1px dashed var(--border);padding-top:12px;margin-top:12px}
+.subtask-card:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.subtask-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.subtask-label{font-weight:900;color:#0f172a}
+.subtask-marks{font-weight:900;color:#15803d}
+.subtask-prompt .prompt-line{margin:6px 0}
+
+.answer-area{margin-top:10px;display:grid;gap:10px}
+.answer-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.answer-row label{font-weight:800;min-width:220px}
+.answer-input{width:300px;max-width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+.answer-hint{color:var(--muted);font-size:.92rem}
+.choice-group{display:grid;gap:8px;margin-top:4px}
+.choice-row{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:#fff;cursor:pointer}
+.choice-row input{margin-top:5px}
+.answer-input:disabled{background:#f1f5f9;color:#64748b;cursor:not-allowed}
+.choice-row.disabled{opacity:.75;cursor:not-allowed}
+.choice-row input:disabled{cursor:not-allowed}
+
+.part-feedback{min-height:1.2em;font-weight:700}
+.part-feedback.good{color:var(--good)}
+.part-feedback.bad{color:var(--bad)}
+.part-feedback.partial{color:var(--partial)}
+
+.field-ok{border-color:#16a34a !important;box-shadow:0 0 0 2px rgba(22,163,74,.15)}
+.field-bad{border-color:#dc2626 !important;box-shadow:0 0 0 2px rgba(220,38,38,.12)}
+.choice-box-ok{outline:2px solid rgba(22,163,74,.35);border-radius:12px}
+.choice-box-bad{outline:2px solid rgba(220,38,38,.28);border-radius:12px}
+
+#resultPanel p{margin:6px 0}
+.result-strong{font-weight:800}
+.muted{color:var(--muted)}
+
+#notesBox{display:grid;gap:12px;margin-top:16px}
+details.note-panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+details.note-panel summary{cursor:pointer;padding:12px 14px;font-weight:800;background:#f8fbff}
+.note-body{padding:12px 14px}
+.note-body p{margin:8px 0}
+
+#errorBox{display:none;margin-top:16px;background:#fef2f2;border:1px solid #fecaca;border-radius:16px;padding:14px 16px;color:#991b1b}
+#errorBox pre{white-space:pre-wrap;word-break:break-word;margin:10px 0 0;font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
+
+@media (max-width:760px){
+  .toolbar .counter{width:100%;margin-left:0}
+  .answer-row label{min-width:120px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <h1 id="title"></h1>
+    <p id="subtitle"></p>
+  </div>
+</header>
+<main>
+  <noscript>
+    <div id="errorBox" style="display:block">
+      <strong>This page needs JavaScript enabled.</strong>
+      <p>Please open the HTML file in a normal browser with JavaScript turned on.</p>
+    </div>
+  </noscript>
+
+  <div class="toolbar panel">
+    <label for="markSel">Mark band</label>
+    <select id="markSel"></select>
+
+    <label for="qSel">Question</label>
+    <select id="qSel"></select>
+
+    <label for="modeSel">Mode</label>
+    <select id="modeSel">
+      <option value="practice">Practice mode</option>
+      <option value="assessment">Assessment mode</option>
+    </select>
+
+    <label for="viewSel">View</label>
+    <select id="viewSel">
+      <option value="full">Full bank</option>
+      <option value="selected">Selected quiz</option>
+    </select>
+
+    <button id="prevBtn" aria-label="Previous question">← Prev</button>
+    <button id="nextBtn" aria-label="Next question">Next →</button>
+    <button id="randomBtn" class="secondary">Random</button>
+    <button id="regenerateAllBtn" class="secondary">Regenerate all</button>
+    <button id="generateSelectedBtn" class="secondary">Generate selected quiz</button>
+    <button id="clearAnswersBtn">Clear answers</button>
+    <button id="checkBtn" class="primary">Check answers</button>
+    <button id="revealBtn">Reveal answers</button>
+
+    <div class="counter" id="counter"></div>
+  </div>
+
+  <div id="questionHost" class="panel"><p class="muted">Loading A34 generated linear-sequences bank…</p></div>
+  <div id="resultPanel" class="panel"><p class="muted">Enter answers, then use Check answers.</p></div>
+  <div id="notesBox"></div>
+  <div id="errorBox"></div>
+</main>
+
+<script>
+window.addEventListener("error", function(ev){
+  const box = document.getElementById("errorBox");
+  if(!box) return;
+  box.style.display = "block";
+  box.innerHTML = "<strong>The page hit a JavaScript error.</strong><p>If something fails, this error message will help:</p><pre>" + String(ev.message || ev.error || "Unknown error") + "</pre>";
+});
+</script>
+
+<script>
+(() => {
+"use strict";
+
+const META = {
+  title: "A34 [Internal Bank Code] – Nth term linear (arithmetic sequences; ascending or descending; positive/negative difference)",
+  subtitle: "GCSE-style RNG linear sequence practice • AQA / Pearson Edexcel / Eduqas-WJEC aligned",
+  teacherNotes: [
+    "A34 is an internal resource code, not an exam-board specification reference.",
+    "This bank is aligned to the safest shared GCSE Foundation overlap for linear sequences: generating terms from a rule, recognising arithmetic progressions, and finding nth-term expressions for linear sequences.",
+    "It focuses only on linear / arithmetic sequences with a constant non-zero common difference. It includes ascending and descending sequences, positive and negative common differences, negative terms, and nth-term rules in the form dn + c or equivalent.",
+    "It deliberately excludes quadratic nth terms, geometric sequences, Fibonacci-type sequences, triangular/square/cube number sequence recognition, formal recursive notation, sigma notation, proof by induction, and Higher-only sequence surfaces.",
+    "The student-facing presentation is GCSE-style: the sequence, rule, or context is embedded inside the question stem itself rather than being presented as a separate term-number display above the question.",
+    "This file includes actual in-page random-number generation. The template slots are fixed for coverage and mark balance, but the numerical sequences, common differences, constants, targets, answer keys and most distractors are generated by JavaScript.",
+    "Random generation is a practice/teacher-preparation action. Once assessment mode has been selected, Random and Regenerate all are locked so students cannot regenerate an assessment question after seeing or submitting it.",
+    "The expression parser accepts equivalent simplified linear expressions in n, such as 5n + 2, 2 + 5n, -3n + 20, or 20 - 3n. It does not require students to use one exact written layout.",
+    "This page is designed as an auto-marked online practice / selectable generated pool. The higher-mark questions are linked one-mark captures from the same generated sequence rather than teacher-marked extended written solutions.",
+    "The visible View selector lets teachers use either the full generated bank or a shorter selected quiz built from the internal selected-quiz cap and coverage rules."
+  ],
+  fullBankRule: [
+    "This page is a generated practice bank / selectable pool, not one fixed quiz paper.",
+    "Do not treat the 25 displayed template slots as one generated paper for repeat-cap purposes.",
+    "Each template slot generates a fresh numerical variant at page load. In practice mode, Random generates a new numerical variant for one selected mark-band slot and Regenerate all generates a new full set of template variants.",
+    "Once assessment mode begins, the generated set and selected-quiz view are frozen: Random, Regenerate all and Generate selected quiz remain disabled even if the user switches back to practice mode, so assessment questions cannot be regenerated, reselected or deleted.",
+    "A shorter generated live quiz should include at least one ascending sequence, at least one descending sequence, at least one positive common difference, at least one negative common difference, at least one sequence-to-nth-term item, and at least one nth-term-to-term item.",
+    "For a higher-demand generated selection, include one position-of-term or 'is this a term?' item, but do not overuse that style. The fixed full pool contains more than a short live quiz would use; the visible Selected quiz view uses latestSelectedQuizKeys from the selected-quiz assembly helper so teachers can access a shorter capped quiz directly."
+  ],
+  rngNotes: [
+    "Use only arithmetic sequences with a constant non-zero common difference.",
+    "Use integer first terms and integer common differences. Keep common differences Foundation-safe, usually between -9 and 9, excluding 0.",
+    "Include both ascending and descending sequences across generated selections unless the quiz is specifically targeted at one direction.",
+    "Generated nth-term expressions must simplify to dn + c, where d and c are integers. Equivalent forms such as c + dn or c - kn are acceptable in answer validation.",
+    "Avoid awkwardly large constants in lower mark bands. For 1- and 2-mark items, keep term values easy to calculate mentally.",
+    "Do not mark a typed nth-term expression from a displayed sequence as only [1] unless the common difference has already been captured in the same item, the common difference is given, or the item is multiple-choice recognition.",
+    "If asking for a term position, choose a target value that gives a positive integer position unless the question explicitly asks whether a value is not in the sequence.",
+    "For membership questions, use one captured response where possible: if the value is in the sequence, choose or write its term number; if it is not, choose Not in the sequence.",
+    "Membership questions must include a Not in the sequence option whenever the generated value is not intended to be a term.",
+    "The generator rejects zero common differences and retries duplicate mathematical skeletons across the generated view so one generated set does not reuse the same common-difference/zero-term combination unnecessarily.",
+    "For two-sequence comparison, keep the first four terms of both displayed sequences within a teacher-friendly range, normally -20 to 80, make the equality happen after the first four displayed terms, and cap that style at one in a short generated quiz.",
+    "Cap repeated 'find the common difference then nth term' items at 2 in a short generated quiz unless that is the explicit focus.",
+    "Cap repeated position-of-term or membership checks at 2 in a short generated quiz, and cap two-sequence comparison questions at 1 unless specifically targeted."
+  ],
+  dynamicValidationNotes: [
+    "Every generated question must have one unique intended answer for each captured field.",
+    "Expression fields compare algebraic equivalence for simplified linear expressions in n, not exact text strings.",
+    "Number fields use exact integer checks for this bank; no approximate tolerances are needed.",
+    "MCQs must have exactly one mathematically correct option. Distractors are generated and filtered for uniqueness.",
+    "For descending sequences, the common difference must be entered and marked as negative, for example -4, not 4.",
+    "Do not accept term 0 as a valid position in a standard GCSE sequence question unless the prompt explicitly introduces a zero-term convention. This bank avoids term 0 as a captured term-position answer.",
+    "For 'is this a term?' MCQs, include a Not in the sequence option whenever the target value is not intended to be a term.",
+    "Random generation, Regenerate all and Generate selected quiz must not be available once assessment mode begins, and must never delete assessment-submitted question state.",
+    "Reveal answers creates a permanent no-future-score state for that generated question, even if Clear answers is used afterwards.",
+    "Practice mode may keep best-score tracking after repeated checks. Assessment mode uses single-submit scoring with no best-score improvement after submission."
+  ],
+  toolNotes: [
+    "The toolbar, dropdown selectors, full-bank/selected-quiz view selector, practice mode, assessment mode, check answers, clear answers, reveal answers and practice-only RNG controls are retained for online delivery.",
+    "There is deliberately no separate interactive sequence display above the question. The sequence or rule is written inside the question stem in a GCSE-style layout.",
+    "Answer fields sit directly under each subquestion.",
+    "Practice mode allows repeated checking and keeps the best practice score for each generated question.",
+    "Assessment mode gives one submit per generated question, stores only the submitted score, locks the inputs after submit, freezes the current full-bank or selected-quiz view, and hides field-by-field correctness until answers are revealed.",
+    "Clearing answers after reveal hides the displayed answers only; it must not remove score-locking or allow future score gain.",
+    "Random and Regenerate all are disabled once assessment mode begins, so students cannot regenerate or replace assessed questions. Use practice mode to generate or refresh variants before switching to assessment mode."
+  ]
+};
+
+function escapeHtml(s){
+  return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function q(id, sections, signature){
+  return { id, sections, signature, key:"", variant:0, marksTotal: sections.reduce((s,sec)=>s+sec.items.reduce((t,it)=>t+it.marks,0),0) };
+}
+function section(label, intro, items){
+  return { label, intro:intro||[], items:items||[] };
+}
+function item(label, marks, promptLines, field){
+  return { label, marks, promptLines:Array.isArray(promptLines)?promptLines:[promptLines], field };
+}
+function nField(label, value, display=null){
+  return { kind:"number", label, value, display: display==null?String(value):display };
+}
+function iField(label, value, display=null){
+  return { kind:"integer", label, value, display: display==null?String(value):display };
+}
+function eField(label, coeff, constant, display){
+  return { kind:"expression", label, coeff, constant, display };
+}
+function cField(label, options, answerIndex){
+  return { kind:"choice", label, options, answerIndex, display: options[answerIndex] };
+}
+function seq(values, label=""){
+  return { kind:"sequence", values, label };
+}
+function rule(text){
+  return { kind:"rule", text };
+}
+function context(text){
+  return { kind:"context", text };
+}
+function twoSeq(sequenceA, sequenceB){
+  return { kind:"two-sequence", sequenceA, sequenceB };
+}
+
+function randInt(min,max){
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+function pick(arr){
+  return arr[randInt(0, arr.length - 1)];
+}
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1; i>0; i--){
+    const j = randInt(0, i);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function ordinal(n){
+  const v = n % 100;
+  if(v >= 11 && v <= 13) return n + "th";
+  if(n % 10 === 1) return n + "st";
+  if(n % 10 === 2) return n + "nd";
+  if(n % 10 === 3) return n + "rd";
+  return n + "th";
+}
+function termAt(first, d, n){
+  return first + (n - 1) * d;
+}
+function firstFour(first, d){
+  return [termAt(first,d,1), termAt(first,d,2), termAt(first,d,3), termAt(first,d,4), "…"];
+}
+function termsInRange(first, d, minValue=-20, maxValue=80, count=4){
+  for(let n=1; n<=count; n++){
+    const value = termAt(first, d, n);
+    if(value < minValue || value > maxValue) return false;
+  }
+  return true;
+}
+function constantFrom(first, d){
+  return first - d;
+}
+function formatExpr(d, c){
+  function coeffText(k){
+    if(k === 1) return "n";
+    if(k === -1) return "-n";
+    return k + "n";
+  }
+  if(d < 0 && c > 0){
+    return c + " - " + (-d) + "n";
+  }
+  let out = coeffText(d);
+  if(c > 0) out += " + " + c;
+  if(c < 0) out += " - " + (-c);
+  return out;
+}
+function signatureOf(id, coeff, constant, extra=""){
+  // Duplicate-control signature: compare the mathematical nth-term skeleton, not the template id.
+  return "d=" + coeff + "|c=" + constant;
+}
+function skeletonOfSignature(signature){
+  return String(signature || "");
+}
+function uniqueStrings(arr){
+  const seen = new Set();
+  const out = [];
+  arr.forEach(x => {
+    if(!seen.has(x)){
+      seen.add(x);
+      out.push(x);
+    }
+  });
+  return out;
+}
+function shuffledChoice(label, correct, distractors){
+  const all = uniqueStrings([correct].concat(distractors)).slice(0, 4);
+  while(all.length < 4){
+    all.push("Not in the sequence " + all.length);
+  }
+  const shuffled = shuffle(all);
+  return cField(label, shuffled, shuffled.indexOf(correct));
+}
+function nthTermDistractors(d, c, first){
+  const candidates = [
+    formatExpr(d, first),
+    formatExpr(d + (d > 0 ? 1 : -1), c),
+    formatExpr(d, c + d),
+    formatExpr(d, c - d),
+    formatExpr(-d, c),
+    formatExpr(first, d)
+  ];
+  const correct = formatExpr(d, c);
+  return uniqueStrings(candidates.filter(x => x !== correct));
+}
+function membershipField(label, correctN, targetIsIn){
+  const correct = targetIsIn ? ordinal(correctN) + " term" : "Not in the sequence";
+  const n1 = Math.max(1, correctN - 1);
+  const n2 = correctN + 1;
+  const n3 = correctN + 2;
+  const distractors = targetIsIn
+    ? [ordinal(n1) + " term", ordinal(n2) + " term", "Not in the sequence", ordinal(n3) + " term"]
+    : [ordinal(n1) + " term", ordinal(correctN) + " term", ordinal(n2) + " term"];
+  return shuffledChoice(label, correct, distractors);
+}
+function pickAscendingSequence(firstMin=1, firstMax=18, dMin=2, dMax=8){
+  const d = randInt(dMin, dMax);
+  const first = randInt(firstMin, firstMax);
+  return { first, d, c: constantFrom(first, d) };
+}
+function pickDescendingSequence(firstMin=12, firstMax=55, dMinAbs=2, dMaxAbs=8){
+  const d = -randInt(dMinAbs, dMaxAbs);
+  const first = randInt(firstMin, firstMax);
+  return { first, d, c: constantFrom(first, d) };
+}
+function pickNonTermNear(first, d, n){
+  const base = termAt(first, d, n);
+  const gap = Math.abs(d);
+  if(gap <= 1) return base + 1;
+  const offset = randInt(1, gap - 1);
+  return base + (d > 0 ? offset : -offset);
+}
+
+const TEMPLATES = {
+  "1": [
+    { id:"1M1", generate(){
+      const {first,d,c} = pickAscendingSequence(1, 12, 2, 8);
+      const next = termAt(first,d,5);
+      return q("1M1", [section("", ["Here are the first four terms of an arithmetic sequence.", seq(firstFour(first,d))], [
+        item("", 1, "Write down the next term.", nField("Next term", next))
+      ])], signatureOf("1M1", d, c));
+    }},
+    { id:"1M2", generate(){
+      const {first,d,c} = pickDescendingSequence(12, 35, 2, 7);
+      return q("1M2", [section("", ["Here are the first four terms of an arithmetic sequence.", seq(firstFour(first,d))], [
+        item("", 1, "Write down the common difference.", nField("Common difference", d))
+      ])], signatureOf("1M2", d, c));
+    }},
+    { id:"1M3", generate(){
+      const d = randInt(2,9);
+      const c = randInt(-8,8);
+      const n = randInt(5,10);
+      return q("1M3", [section("", ["The nth term of a sequence is", rule(formatExpr(d,c))], [
+        item("", 1, `Find the ${ordinal(n)} term.`, nField(ordinal(n) + " term", d*n + c))
+      ])], signatureOf("1M3", d, c, n));
+    }},
+    { id:"1M4", generate(){
+      const {first,d,c} = pickAscendingSequence(2, 16, 2, 8);
+      const correct = formatExpr(d,c);
+      return q("1M4", [section("", ["Here are the first four terms of an arithmetic sequence.", seq(firstFour(first,d))], [
+        item("", 1, "Which expression is the nth term?", shuffledChoice("Choose one", correct, nthTermDistractors(d,c,first)))
+      ])], signatureOf("1M4", d, c));
+    }},
+    { id:"1M5", generate(){
+      const {first,d,c} = pickDescendingSequence(10, 35, 2, 7);
+      const next = termAt(first,d,5);
+      return q("1M5", [section("", ["Here are the first four terms of an arithmetic sequence.", seq(firstFour(first,d))], [
+        item("", 1, "Write down the next term.", nField("Next term", next))
+      ])], signatureOf("1M5", d, c));
+    }}
+  ],
+
+  "2": [
+    { id:"2M1", generate(){
+      const {first,d,c} = pickAscendingSequence(2, 18, 2, 7);
+      return q("2M1", [section("", ["Here are the first four terms of an arithmetic sequence.", seq(firstFour(first,d))], [
+        item("(a)", 1, "Write down the common difference.", nField("Common difference", d)),
+        item("(b)", 1, "Find an expression for the nth term.", eField("nth term", d, c, formatExpr(d,c)))
+      ])], signatureOf("2M1", d, c));
+    }},
+    { id:"2M2", generate(){
+      const {first,d,c} = pickDescendingSequence(18, 55, 2, 7);
+      return q("2M2", [section("", ["Here are the first four terms of an arithmetic sequence.", seq(firstFour(first,d))], [
+        item("(a)", 1, "Write down the common difference.", nField("Common difference", d)),
+        item("(b)", 1, "Find an expression for the nth term.", eField("nth term", d, c, formatExpr(d,c)))
+      ])], signatureOf("2M2", d, c));
+    }},
+    { id:"2M3", generate(){
+      const d = randInt(2,8);
+      const c = randInt(-9,8);
+      const n = randInt(8,12);
+      return q("2M3", [section("", ["The nth term of a sequence is", rule(formatExpr(d,c))], [
+        item("(a)", 1, "Find the 1st term.", nField("1st term", d + c)),
+        item("(b)", 1, `Find the ${ordinal(n)} term.`, nField(ordinal(n) + " term", d*n + c))
+      ])], signatureOf("2M3", d, c, n));
+    }},
+    { id:"2M4", generate(){
+      const d = randInt(2,6);
+      const first = randInt(-14,-2);
+      const c = constantFrom(first,d);
+      return q("2M4", [section("", ["Here are the first four terms of an arithmetic sequence.", seq(firstFour(first,d))], [
+        item("(a)", 1, "Write down the common difference.", nField("Common difference", d)),
+        item("(b)", 1, "Find an expression for the nth term.", eField("nth term", d, c, formatExpr(d,c)))
+      ])], signatureOf("2M4", d, c));
+    }},
+    { id:"2M5", generate(){
+      const d = -randInt(2,6);
+      const first = randInt(8,30);
+      const c = constantFrom(first,d);
+      const n = randInt(7,12);
+      return q("2M5", [section("", ["The nth term of a sequence is", rule(formatExpr(d,c))], [
+        item("(a)", 1, "Find the 1st term.", nField("1st term", first)),
+        item("(b)", 1, `Find the ${ordinal(n)} term.`, nField(ordinal(n) + " term", d*n + c))
+      ])], signatureOf("2M5", d, c, n));
+    }}
+  ],
+
+  "3": [
+    { id:"3M1", generate(){
+      const {first,d,c} = pickAscendingSequence(3, 18, 3, 8);
+      const n = randInt(15,25);
+      return q("3M1", [section("", ["Here are the first four terms of an arithmetic sequence.", seq(firstFour(first,d))], [
+        item("(a)", 1, "Write down the common difference.", nField("Common difference", d)),
+        item("(b)", 1, "Find an expression for the nth term.", eField("nth term", d, c, formatExpr(d,c))),
+        item("(c)", 1, `Find the ${ordinal(n)} term.`, nField(ordinal(n) + " term", termAt(first,d,n)))
+      ])], signatureOf("3M1", d, c, n));
+    }},
+    { id:"3M2", generate(){
+      const {first,d,c} = pickDescendingSequence(24, 70, 3, 8);
+      const n = randInt(8,16);
+      return q("3M2", [section("", ["Here are the first four terms of an arithmetic sequence.", seq(firstFour(first,d))], [
+        item("(a)", 1, "Write down the common difference.", nField("Common difference", d)),
+        item("(b)", 1, "Find an expression for the nth term.", eField("nth term", d, c, formatExpr(d,c))),
+        item("(c)", 1, `Find the ${ordinal(n)} term.`, nField(ordinal(n) + " term", termAt(first,d,n)))
+      ])], signatureOf("3M2", d, c, n));
+    }},
+    { id:"3M3", generate(){
+      const d = randInt(3,9);
+      const c = randInt(-8,8);
+      const n = randInt(8,16);
+      const nSmall = randInt(4,7);
+      const target = d*n + c;
+      return q("3M3", [section("", ["The nth term of a sequence is", rule(formatExpr(d,c))], [
+        item("(a)", 1, "Find the common difference.", nField("Common difference", d)),
+        item("(b)", 1, `Find the ${ordinal(nSmall)} term.`, nField(ordinal(nSmall) + " term", d*nSmall + c)),
+        item("(c)", 1, `Which term is equal to ${target}?`, iField("Term number", n))
+      ])], signatureOf("3M3", d, c, n));
+    }},
+    { id:"3M4", generate(){
+      const d = randInt(2,6);
+      const first = randInt(-18,-5);
+      const c = constantFrom(first,d);
+      const before = first - d;
+      const n = randInt(12,20);
+      return q("3M4", [section("", ["Here are the first four terms of an arithmetic sequence.", seq(firstFour(first,d))], [
+        item("(a)", 1, `Continue the arithmetic pattern backwards one step. What number comes before ${first}?`, nField("Number before " + first, before)),
+        item("(b)", 1, "Find an expression for the nth term.", eField("nth term", d, c, formatExpr(d,c))),
+        item("(c)", 1, `Find the ${ordinal(n)} term.`, nField(ordinal(n) + " term", termAt(first,d,n)))
+      ])], signatureOf("3M4", d, c, n));
+    }},
+    { id:"3M5", generate(){
+      const {first,d,c} = pickDescendingSequence(16, 48, 2, 7);
+      const wantIn = Math.random() < 0.5;
+      const nCheck = randInt(6,14);
+      const checkValue = wantIn ? termAt(first,d,nCheck) : pickNonTermNear(first,d,nCheck);
+      return q("3M5", [section("", ["Here are the first four terms of an arithmetic sequence.", seq(firstFour(first,d))], [
+        item("(a)", 1, "Write down the common difference.", nField("Common difference", d)),
+        item("(b)", 1, "Find an expression for the nth term.", eField("nth term", d, c, formatExpr(d,c))),
+        item("(c)", 1, `Is ${checkValue} a term in this sequence? If it is, choose its term number. If it is not, choose Not in the sequence.`, membershipField("Choose one", nCheck, wantIn))
+      ])], signatureOf("3M5", d, c, checkValue));
+    }}
+  ],
+
+  "4": [
+    { id:"4M1", generate(){
+      const {first,d,c} = pickAscendingSequence(2, 20, 3, 8);
+      const n1 = randInt(20,35);
+      const n2 = randInt(25,45);
+      const target = termAt(first,d,n2);
+      return q("4M1", [
+        section("(a)", ["Here are the first four terms of an arithmetic sequence.", seq(firstFour(first,d))], [
+          item("(i)", 1, "Write down the common difference.", nField("Common difference", d)),
+          item("(ii)", 1, "Find an expression for the nth term.", eField("nth term", d, c, formatExpr(d,c)))
+        ]),
+        section("(b)", ["Use the same sequence."], [
+          item("(i)", 1, `Find the ${ordinal(n1)} term.`, nField(ordinal(n1) + " term", termAt(first,d,n1))),
+          item("(ii)", 1, `Which term is equal to ${target}?`, iField("Term number", n2))
+        ])
+      ], signatureOf("4M1", d, c, n1 + ":" + n2));
+    }},
+    { id:"4M2", generate(){
+      const {first,d,c} = pickDescendingSequence(30, 85, 3, 8);
+      const n1 = randInt(10,18);
+      const n2 = randInt(6,16);
+      const target = termAt(first,d,n2);
+      return q("4M2", [
+        section("(a)", ["Here are the first four terms of an arithmetic sequence.", seq(firstFour(first,d))], [
+          item("(i)", 1, "Write down the common difference.", nField("Common difference", d)),
+          item("(ii)", 1, "Find an expression for the nth term.", eField("nth term", d, c, formatExpr(d,c)))
+        ]),
+        section("(b)", ["Use the same sequence."], [
+          item("(i)", 1, `Find the ${ordinal(n1)} term.`, nField(ordinal(n1) + " term", termAt(first,d,n1))),
+          item("(ii)", 1, `Which term is equal to ${target}?`, iField("Term number", n2))
+        ])
+      ], signatureOf("4M2", d, c, n1 + ":" + n2));
+    }},
+    { id:"4M3", generate(){
+      const d = randInt(3,8);
+      const first = randInt(-12,6);
+      const c = constantFrom(first,d);
+      const n = randInt(25,35);
+      return q("4M3", [
+        section("(a)", [context(`A sequence starts at ${first} and increases by ${d} each time.`)], [
+          item("(i)", 1, "Write down the 2nd term.", nField("2nd term", termAt(first,d,2))),
+          item("(ii)", 1, "Write down the 3rd term.", nField("3rd term", termAt(first,d,3)))
+        ]),
+        section("(b)", ["Use the same sequence."], [
+          item("(i)", 1, "Find an expression for the nth term.", eField("nth term", d, c, formatExpr(d,c))),
+          item("(ii)", 1, `Find the ${ordinal(n)} term.`, nField(ordinal(n) + " term", termAt(first,d,n)))
+        ])
+      ], signatureOf("4M3", d, c, n));
+    }},
+    { id:"4M4", generate(){
+      const d = -randInt(2,7);
+      const first = randInt(18,45);
+      const c = constantFrom(first,d);
+      const n = randInt(8,18);
+      const target = termAt(first,d,n);
+      return q("4M4", [
+        section("(a)", ["The nth term of a sequence is", rule(formatExpr(d,c))], [
+          item("(i)", 1, "Find the 1st term.", nField("1st term", first)),
+          item("(ii)", 1, "Find the 2nd term.", nField("2nd term", termAt(first,d,2)))
+        ]),
+        section("(b)", ["Use the same nth term."], [
+          item("(i)", 1, "Write down the common difference.", nField("Common difference", d)),
+          item("(ii)", 1, `Which term is equal to ${target}?`, iField("Term number", n))
+        ])
+      ], signatureOf("4M4", d, c, n));
+    }},
+    { id:"4M5", generate(){
+      const {first,d,c} = pickDescendingSequence(12, 45, 2, 6);
+      const n = 20;
+      const correct = "The sequence is descending because the common difference is negative.";
+      return q("4M5", [
+        section("(a)", ["Here are the first four terms of an arithmetic sequence.", seq(firstFour(first,d))], [
+          item("(i)", 1, "Write down the common difference.", nField("Common difference", d)),
+          item("(ii)", 1, "Find an expression for the nth term.", eField("nth term", d, c, formatExpr(d,c)))
+        ]),
+        section("(b)", ["Use the same sequence."], [
+          item("(i)", 1, `Find the ${ordinal(n)} term.`, nField(ordinal(n) + " term", termAt(first,d,n))),
+          item("(ii)", 1, "Which statement is correct?", shuffledChoice("Choose one", correct, [
+            "The sequence is ascending because the common difference is negative.",
+            "The sequence is quadratic because the terms go down.",
+            "The common difference is " + Math.abs(d) + ".",
+            "The nth term has a positive coefficient of n."
+          ]))
+        ])
+      ], signatureOf("4M5", d, c));
+    }}
+  ],
+
+  "5": [
+    { id:"5M1", generate(){
+      const {first,d,c} = pickAscendingSequence(3, 16, 3, 8);
+      const nFind = randInt(26,35);
+      const nIn = randInt(20,36);
+      const inValue = termAt(first,d,nIn);
+      const nNot = randInt(20,36);
+      const notValue = pickNonTermNear(first,d,nNot);
+      return q("5M1", [
+        section("(a)", ["Here are the first four terms of an arithmetic sequence.", seq(firstFour(first,d))], [
+          item("(i)", 1, "Write down the common difference.", nField("Common difference", d)),
+          item("(ii)", 1, "Find an expression for the nth term.", eField("nth term", d, c, formatExpr(d,c)))
+        ]),
+        section("(b)", ["Use the same sequence."], [
+          item("(i)", 1, `Find the ${ordinal(nFind)} term.`, nField(ordinal(nFind) + " term", termAt(first,d,nFind))),
+          item("(ii)", 1, `Is ${inValue} a term in this sequence? If it is, choose its term number. If it is not, choose Not in the sequence.`, membershipField("Choose one", nIn, true)),
+          item("(iii)", 1, `Is ${notValue} a term in this sequence? If it is, choose its term number. If it is not, choose Not in the sequence.`, membershipField("Choose one", nNot, false))
+        ])
+      ], signatureOf("5M1", d, c, nFind + ":" + nIn + ":" + nNot));
+    }},
+    { id:"5M2", generate(){
+      const {first,d,c} = pickDescendingSequence(35, 95, 3, 8);
+      const nFind = randInt(10,16);
+      const nIn = randInt(7,16);
+      const inValue = termAt(first,d,nIn);
+      const nNot = randInt(7,16);
+      const notValue = pickNonTermNear(first,d,nNot);
+      return q("5M2", [
+        section("(a)", ["Here are the first four terms of an arithmetic sequence.", seq(firstFour(first,d))], [
+          item("(i)", 1, "Write down the common difference.", nField("Common difference", d)),
+          item("(ii)", 1, "Find an expression for the nth term.", eField("nth term", d, c, formatExpr(d,c)))
+        ]),
+        section("(b)", ["Use the same sequence."], [
+          item("(i)", 1, `Find the ${ordinal(nFind)} term.`, nField(ordinal(nFind) + " term", termAt(first,d,nFind))),
+          item("(ii)", 1, `Is ${inValue} a term in this sequence? If it is, choose its term number. If it is not, choose Not in the sequence.`, membershipField("Choose one", nIn, true)),
+          item("(iii)", 1, `Is ${notValue} a term in this sequence? If it is, choose its term number. If it is not, choose Not in the sequence.`, membershipField("Choose one", nNot, false))
+        ])
+      ], signatureOf("5M2", d, c, nFind + ":" + nIn + ":" + nNot));
+    }},
+    { id:"5M3", generate(){
+      let dA, dB, meetN, commonValue, firstA, firstB, cA, cB;
+      for(let attempt=0; attempt<120; attempt++){
+        dA = randInt(3,6);
+        dB = -randInt(2,5);
+        meetN = randInt(5,8);
+        const lower = Math.max(18, -20 + (meetN - 1) * dA, -20 + (meetN - 4) * dB);
+        const upper = Math.min(36, 80 + (meetN - 4) * dA, 80 + (meetN - 1) * dB);
+        if(lower > upper) continue;
+        commonValue = randInt(lower, upper);
+        firstA = commonValue - (meetN - 1) * dA;
+        firstB = commonValue - (meetN - 1) * dB;
+        if(termsInRange(firstA,dA,-20,80,4) && termsInRange(firstB,dB,-20,80,4)) break;
+      }
+      cA = constantFrom(firstA,dA);
+      cB = constantFrom(firstB,dB);
+      return q("5M3", [
+        section("(a)", ["Here are the first four terms of two arithmetic sequences.", twoSeq(firstFour(firstA,dA), firstFour(firstB,dB))], [
+          item("(i)", 1, "Write down the common difference for Sequence A.", nField("Sequence A common difference", dA)),
+          item("(ii)", 1, "Write down the common difference for Sequence B.", nField("Sequence B common difference", dB))
+        ]),
+        section("(b)", ["Use the same two sequences."], [
+          item("(i)", 1, "Find an expression for the nth term of Sequence A.", eField("Sequence A nth term", dA, cA, formatExpr(dA,cA))),
+          item("(ii)", 1, "Find an expression for the nth term of Sequence B.", eField("Sequence B nth term", dB, cB, formatExpr(dB,cB))),
+          item("(iii)", 1, "At which term number do the two sequences have the same value?", iField("Term number", meetN))
+        ])
+      ], signatureOf("5M3", dA, cA, dB + ":" + cB + ":" + meetN));
+    }},
+    { id:"5M4", generate(){
+      const d = randInt(4,8);
+      const c = randInt(1,6);
+      const first = d + c;
+      const nFind = randInt(10,15);
+      const nPattern = randInt(20,30);
+      const target = d*nPattern + c;
+      const correct = `The sequence increases by ${d} matchsticks each time.`;
+      return q("5M4", [
+        section("(a)", ["A matchstick pattern forms this arithmetic sequence.", seq(firstFour(first,d), "Number of matchsticks")], [
+          item("(i)", 1, "Write down the common difference.", nField("Common difference", d)),
+          item("(ii)", 1, "Find an expression for the number of matchsticks in pattern n.", eField("nth term", d, c, formatExpr(d,c)))
+        ]),
+        section("(b)", ["Use the same pattern."], [
+          item("(i)", 1, `Find the number of matchsticks in pattern ${nFind}.`, nField("Pattern " + nFind, d*nFind + c)),
+          item("(ii)", 1, `Which pattern number has ${target} matchsticks?`, iField("Pattern number", nPattern)),
+          item("(iii)", 1, `What does the ${d} in ${formatExpr(d,c)} represent?`, shuffledChoice("Choose one", correct, [
+            `The first pattern has ${d} matchsticks.`,
+            `The ${d} is the pattern number for the first term.`,
+            `The ${d} means pattern ${d} has ${c} matchsticks.`,
+            `The sequence decreases by ${d} matchsticks each time.`
+          ]))
+        ])
+      ], signatureOf("5M4", d, c, nFind + ":" + nPattern));
+    }},
+    { id:"5M5", generate(){
+      const {first,d,c} = pickDescendingSequence(55, 120, 4, 9);
+      const nFind = randInt(10,14);
+      const nHit = randInt(8,16);
+      const target = termAt(first,d,nHit);
+      const correct = `The sequence is descending because the common difference is ${d}.`;
+      return q("5M5", [
+        section("(a)", ["Here are the first four terms of a descending arithmetic sequence.", seq(firstFour(first,d))], [
+          item("(i)", 1, "Write down the common difference.", nField("Common difference", d)),
+          item("(ii)", 1, "Find an expression for the nth term.", eField("nth term", d, c, formatExpr(d,c)))
+        ]),
+        section("(b)", ["Use the same sequence."], [
+          item("(i)", 1, `Find the ${ordinal(nFind)} term.`, nField(ordinal(nFind) + " term", termAt(first,d,nFind))),
+          item("(ii)", 1, `Which term is equal to ${target}?`, iField("Term number", nHit)),
+          item("(iii)", 1, "Which statement is correct?", shuffledChoice("Choose one", correct, [
+            "The sequence is ascending because the first term is positive.",
+            `The nth term is ${formatExpr(-d,c)}.`,
+            `The common difference is ${c}.`,
+            "The sequence is descending because the common difference is positive."
+          ]))
+        ])
+      ], signatureOf("5M5", d, c, nFind + ":" + nHit));
+    }}
+  ]
+};
+
+function byId(id){ return document.getElementById(id); }
+
+const STATE = {
+  responses: {},
+  practiceBestScoreByQuestion: {},
+  assessmentScoreByQuestion: {},
+  assessmentSubmitted: {},
+  lastCheckedScore: {},
+  checked: {},
+  revealed: {},
+  revealedOnce: {},
+  scoreLocked: {},
+  assessmentStarted: false,
+  mode: "practice",
+  viewMode: "full",
+  latestSelectedQuizKeys: []
+};
+const CURRENT_BANK = { "1":[], "2":[], "3":[], "4":[], "5":[] };
+let VARIANT_SERIAL = 1;
+
+function resetStateForKey(key){
+  delete STATE.responses[key];
+  delete STATE.practiceBestScoreByQuestion[key];
+  delete STATE.assessmentScoreByQuestion[key];
+  delete STATE.assessmentSubmitted[key];
+  delete STATE.lastCheckedScore[key];
+  delete STATE.checked[key];
+  delete STATE.revealed[key];
+  delete STATE.revealedOnce[key];
+  delete STATE.scoreLocked[key];
+}
+function slotHasAssessmentSubmission(mark, idx){
+  const qObj = CURRENT_BANK[mark] && CURRENT_BANK[mark][idx];
+  return !!(qObj && qObj.key && STATE.assessmentSubmitted[qObj.key]);
+}
+function anyAssessmentSubmissionExists(){
+  return allGeneratedQuestions().some(qObj => qObj && qObj.key && STATE.assessmentSubmitted[qObj.key]);
+}
+function generationDisabled(){
+  return currentMode() === "assessment" || !!STATE.assessmentStarted || anyAssessmentSubmissionExists();
+}
+function currentViewMode(){
+  const sel = byId("viewSel");
+  return sel ? sel.value : STATE.viewMode;
+}
+function updateGenerationControls(){
+  const disabled = generationDisabled();
+  const selectedView = currentViewMode() === "selected";
+  const randomBtn = byId("randomBtn");
+  const regenerateAllBtn = byId("regenerateAllBtn");
+  const generateSelectedBtn = byId("generateSelectedBtn");
+  const viewSel = byId("viewSel");
+
+  if(randomBtn){
+    randomBtn.disabled = disabled || selectedView;
+    randomBtn.title = disabled
+      ? "Generation is disabled once assessment mode begins."
+      : selectedView
+        ? "Switch to Full bank view to regenerate one numerical template variant."
+        : "Generate a new numerical variant for one practice slot.";
+  }
+  if(regenerateAllBtn){
+    regenerateAllBtn.disabled = disabled;
+    regenerateAllBtn.title = disabled ? "Regenerate all is disabled once assessment mode begins." : "Generate a new full set of numerical variants for practice or teacher preparation.";
+  }
+  if(generateSelectedBtn){
+    generateSelectedBtn.disabled = disabled;
+    generateSelectedBtn.title = disabled ? "Selected quiz generation is disabled once assessment mode begins." : "Build a new capped selected quiz from the current generated bank.";
+  }
+  if(viewSel){
+    viewSel.disabled = !!STATE.assessmentStarted;
+    viewSel.title = STATE.assessmentStarted ? "View mode is locked once assessment mode begins." : "Choose Full bank or Selected quiz view.";
+  }
+}
+function existingSignatures(mark, excludeIndex){
+  const set = new Set();
+  Object.keys(CURRENT_BANK).forEach(bankMark => {
+    (CURRENT_BANK[bankMark] || []).forEach((qObj, idx) => {
+      if(bankMark === mark && idx === excludeIndex) return;
+      if(qObj && qObj.signature) set.add(qObj.signature);
+    });
+  });
+  return set;
+}
+function existingSkeletons(mark, excludeIndex){
+  const set = new Set();
+  Object.keys(CURRENT_BANK).forEach(bankMark => {
+    (CURRENT_BANK[bankMark] || []).forEach((qObj, idx) => {
+      if(bankMark === mark && idx === excludeIndex) return;
+      if(qObj && qObj.signature) set.add(skeletonOfSignature(qObj.signature));
+    });
+  });
+  return set;
+}
+function regenerateSlot(mark, idx){
+  const template = TEMPLATES[mark][idx];
+  const old = CURRENT_BANK[mark][idx];
+  if(old && old.key && (STATE.assessmentStarted || STATE.assessmentSubmitted[old.key])) return old;
+  if(old && old.key) resetStateForKey(old.key);
+
+  const signatures = existingSignatures(mark, idx);
+  const skeletons = existingSkeletons(mark, idx);
+  let generated = null;
+  for(let attempt=0; attempt<120; attempt++){
+    const candidate = template.generate();
+    const duplicateSignature = signatures.has(candidate.signature);
+    const duplicateSkeleton = skeletons.has(skeletonOfSignature(candidate.signature));
+    if((!duplicateSignature && !duplicateSkeleton) || attempt === 119){
+      generated = candidate;
+      break;
+    }
+  }
+  generated.id = template.id;
+  generated.mark = String(mark);
+  generated.slotIndex = idx;
+  generated.variant = VARIANT_SERIAL++;
+  generated.key = generated.id + "__variant_" + generated.variant;
+  CURRENT_BANK[mark][idx] = generated;
+  return generated;
+}
+function generateInitialBank(){
+  Object.keys(TEMPLATES).forEach(mark => {
+    CURRENT_BANK[mark] = [];
+    TEMPLATES[mark].forEach((_, idx) => regenerateSlot(mark, idx));
+  });
+}
+
+const QUESTION_FEATURES = {
+  "1M1": {ascending:true, positiveD:true, family:"nextTerm"},
+  "1M2": {descending:true, negativeD:true, family:"commonDifference"},
+  "1M3": {positiveD:true, useNthTerm:true, family:"useRule"},
+  "1M4": {ascending:true, positiveD:true, nthFromSequence:true, family:"nthRecognition"},
+  "1M5": {descending:true, negativeD:true, family:"nextTerm"},
+  "2M1": {ascending:true, positiveD:true, nthFromSequence:true, commonDiffThenNth:true, family:"cdThenNth"},
+  "2M2": {descending:true, negativeD:true, nthFromSequence:true, commonDiffThenNth:true, family:"cdThenNth"},
+  "2M3": {positiveD:true, useNthTerm:true, family:"useRule"},
+  "2M4": {ascending:true, positiveD:true, nthFromSequence:true, commonDiffThenNth:true, family:"cdThenNth"},
+  "2M5": {descending:true, negativeD:true, useNthTerm:true, family:"useRule"},
+  "3M1": {ascending:true, positiveD:true, nthFromSequence:true, useNthTerm:true, commonDiffThenNth:true, family:"cdThenNthUse"},
+  "3M2": {descending:true, negativeD:true, nthFromSequence:true, useNthTerm:true, commonDiffThenNth:true, family:"cdThenNthUse"},
+  "3M3": {positiveD:true, useNthTerm:true, positionMembership:true, family:"useRulePosition"},
+  "3M4": {ascending:true, positiveD:true, nthFromSequence:true, useNthTerm:true, family:"backwardsStep"},
+  "3M5": {descending:true, negativeD:true, nthFromSequence:true, positionMembership:true, commonDiffThenNth:true, family:"membership"},
+  "4M1": {ascending:true, positiveD:true, nthFromSequence:true, useNthTerm:true, positionMembership:true, commonDiffThenNth:true, family:"cdThenNthPosition"},
+  "4M2": {descending:true, negativeD:true, nthFromSequence:true, useNthTerm:true, positionMembership:true, commonDiffThenNth:true, family:"cdThenNthPosition"},
+  "4M3": {ascending:true, positiveD:true, nthFromSequence:true, useNthTerm:true, family:"context"},
+  "4M4": {negativeD:true, useNthTerm:true, positionMembership:true, family:"useRulePosition"},
+  "4M5": {descending:true, negativeD:true, nthFromSequence:true, useNthTerm:true, commonDiffThenNth:true, family:"cdThenNthConcept"},
+  "5M1": {ascending:true, positiveD:true, nthFromSequence:true, useNthTerm:true, positionMembership:true, commonDiffThenNth:true, family:"membership"},
+  "5M2": {descending:true, negativeD:true, nthFromSequence:true, useNthTerm:true, positionMembership:true, commonDiffThenNth:true, family:"membership"},
+  "5M3": {twoSequence:true, ascending:true, descending:true, positiveD:true, negativeD:true, nthFromSequence:true, positionMembership:true, commonDiffThenNth:true, family:"twoSequence"},
+  "5M4": {ascending:true, positiveD:true, nthFromSequence:true, useNthTerm:true, positionMembership:true, commonDiffThenNth:true, family:"context"},
+  "5M5": {descending:true, negativeD:true, nthFromSequence:true, useNthTerm:true, positionMembership:true, commonDiffThenNth:true, family:"cdThenNthConcept"}
+};
+const SELECTED_QUIZ_POLICY = {
+  maxTwoSequence: 1,
+  maxPositionMembership: 2,
+  maxCommonDiffThenNth: 2,
+  requiredFlags: ["ascending", "descending", "positiveD", "negativeD", "nthFromSequence", "useNthTerm"]
+};
+function featuresForQuestion(qObj){
+  return QUESTION_FEATURES[qObj.id] || {};
+}
+function selectedQuizCounts(selected){
+  const counts = {twoSequence:0, positionMembership:0, commonDiffThenNth:0};
+  selected.forEach(qObj => {
+    const f = featuresForQuestion(qObj);
+    if(f.twoSequence) counts.twoSequence++;
+    if(f.positionMembership) counts.positionMembership++;
+    if(f.commonDiffThenNth) counts.commonDiffThenNth++;
+  });
+  return counts;
+}
+function canAddToSelectedQuiz(selected, qObj){
+  if(!qObj) return false;
+  if(selected.some(x => x.key === qObj.key)) return false;
+  if(selected.some(x => x.signature && qObj.signature && x.signature === qObj.signature)) return false;
+  if(selected.some(x => x.signature && qObj.signature && skeletonOfSignature(x.signature) === skeletonOfSignature(qObj.signature))) return false;
+  const counts = selectedQuizCounts(selected);
+  const f = featuresForQuestion(qObj);
+  if(f.twoSequence && counts.twoSequence >= SELECTED_QUIZ_POLICY.maxTwoSequence) return false;
+  if(f.positionMembership && counts.positionMembership >= SELECTED_QUIZ_POLICY.maxPositionMembership) return false;
+  if(f.commonDiffThenNth && counts.commonDiffThenNth >= SELECTED_QUIZ_POLICY.maxCommonDiffThenNth) return false;
+  return true;
+}
+function buildSelectedQuizSelection(size=10){
+  const selected = [];
+  const pool = shuffle(allGeneratedQuestions());
+
+  SELECTED_QUIZ_POLICY.requiredFlags.forEach(flag => {
+    const candidate = pool.find(qObj => featuresForQuestion(qObj)[flag] && canAddToSelectedQuiz(selected, qObj));
+    if(candidate) selected.push(candidate);
+  });
+
+  pool.forEach(qObj => {
+    if(selected.length >= size) return;
+    if(canAddToSelectedQuiz(selected, qObj)) selected.push(qObj);
+  });
+
+  return selected.slice(0, size).map(qObj => qObj.key);
+}
+function selectedQuizHasRequiredCoverage(selectionKeys){
+  const selected = allGeneratedQuestions().filter(qObj => selectionKeys.includes(qObj.key));
+  return SELECTED_QUIZ_POLICY.requiredFlags.every(flag => selected.some(qObj => featuresForQuestion(qObj)[flag]));
+}
+function refreshSelectedQuizSelection(){
+  for(let attempt=0; attempt<80; attempt++){
+    const keys = buildSelectedQuizSelection(10);
+    if(selectedQuizHasRequiredCoverage(keys)){
+      STATE.latestSelectedQuizKeys = keys;
+      return STATE.latestSelectedQuizKeys;
+    }
+  }
+  STATE.latestSelectedQuizKeys = buildSelectedQuizSelection(10);
+  return STATE.latestSelectedQuizKeys;
+}
+function selectedQuizQuestions(){
+  if(!STATE.latestSelectedQuizKeys || !STATE.latestSelectedQuizKeys.length) refreshSelectedQuizSelection();
+  const byKey = new Map(allGeneratedQuestions().map(qObj => [qObj.key, qObj]));
+  return (STATE.latestSelectedQuizKeys || []).map(key => byKey.get(key)).filter(Boolean);
+}
+function activeQuestions(){
+  return currentViewMode() === "selected" ? selectedQuizQuestions() : allGeneratedQuestions();
+}
+
+function currentMode(){
+  const sel = byId("modeSel");
+  return sel ? sel.value : STATE.mode;
+}
+function questionState(qkey){
+  if(!STATE.responses[qkey]) STATE.responses[qkey] = {};
+  const mode = currentMode();
+  return {
+    mode,
+    responses: STATE.responses[qkey],
+    checked: !!STATE.checked[qkey],
+    revealed: !!STATE.revealed[qkey],
+    revealedOnce: !!STATE.revealedOnce[qkey],
+    scoreLocked: !!STATE.scoreLocked[qkey] || !!STATE.revealedOnce[qkey],
+    assessmentSubmitted: !!STATE.assessmentSubmitted[qkey],
+    lastChecked: STATE.lastCheckedScore[qkey] ?? null,
+    practiceBest: STATE.practiceBestScoreByQuestion[qkey] ?? 0,
+    assessmentScore: STATE.assessmentScoreByQuestion[qkey] ?? 0
+  };
+}
+
+function allGeneratedQuestions(){
+  return Object.values(CURRENT_BANK).flat().filter(Boolean);
+}
+function totalAvailable(){
+  return activeQuestions().reduce((s,qObj)=>s+qObj.marksTotal,0);
+}
+function scoreForQuestion(qkey){
+  if(currentMode() === "assessment") return STATE.assessmentScoreByQuestion[qkey] || 0;
+  return STATE.practiceBestScoreByQuestion[qkey] || 0;
+}
+function totalScore(){
+  return activeQuestions().reduce((s,qObj)=>s+scoreForQuestion(qObj.key),0);
+}
+function stableKey(qkey, sectionIndex, itemIndex){
+  return qkey + "__s" + sectionIndex + "__i" + itemIndex;
+}
+function normaliseMinus(s){
+  return String(s ?? "").replace(/−/g,"-").replace(/–/g,"-").replace(/—/g,"-");
+}
+function parseNumber(raw){
+  let s = normaliseMinus(raw)
+    .trim()
+    .replace(/\u00A0/g, " ")
+    .replace(/\s+/g, " ");
+  if(!s) return null;
+
+  s = s.replace(/^(?:n|term|term number|pattern|pattern number|value|answer|common difference)\s*=\s*/i, "").trim();
+  s = s.replace(/^\(\s*/, "").replace(/\s*\)$/, "").trim();
+  s = s.replace(/\b(st|nd|rd|th)\b/gi, "");
+
+  if(/^[-+]?\d{1,3}(,\d{3})+(?:\.\d+)?$/.test(s)){
+    s = s.replace(/,/g, "");
+  }
+
+  const direct = Number(s);
+  if(Number.isFinite(direct)) return direct;
+
+  const matches = s.match(/[-+]?\d+(?:\.\d+)?/g);
+  if(matches && matches.length === 1){
+    const n = Number(matches[0]);
+    return Number.isFinite(n) ? n : null;
+  }
+  return null;
+}
+function parseLinearExpression(raw){
+  let s = normaliseMinus(raw)
+    .toLowerCase()
+    .replace(/\u00A0/g, " ")
+    .trim();
+  if(!s) return null;
+
+  s = s.replace(/×/g, "*").replace(/·/g, "*");
+  s = s.replace(/\s+/g, "");
+  s = s.replace(/^(?:a_n|an|t_n|tn|u_n|un|nthterm|nth|rule|term)=?/, "");
+  if(s.startsWith("(") && s.endsWith(")")) s = s.slice(1, -1);
+  s = s.replace(/(\d+)\*n/g, "$1n").replace(/n\*(\d+)/g, "$1n");
+  s = s.replace(/\*/g, "");
+
+  if(!s || /[^0-9n+\-]/.test(s)) return null;
+  if(!/[n]/.test(s)) return null;
+  if(!/^[+\-]/.test(s)) s = "+" + s;
+
+  const terms = s.match(/[+\-][^+\-]+/g);
+  if(!terms || terms.join("") !== s) return null;
+
+  let coeff = 0;
+  let constant = 0;
+
+  for(const term of terms){
+    const sign = term[0] === "-" ? -1 : 1;
+    const body = term.slice(1);
+    if(!body) return null;
+
+    if(body.includes("n")){
+      if(body === "n"){
+        coeff += sign;
+      } else {
+        const m = body.match(/^(\d+)n$/);
+        if(!m) return null;
+        coeff += sign * Number(m[1]);
+      }
+    } else {
+      if(!/^\d+$/.test(body)) return null;
+      constant += sign * Number(body);
+    }
+  }
+
+  return { coeff, constant };
+}
+function isCorrect(field, raw){
+  if(field.kind === "integer"){
+    const n = parseNumber(raw);
+    return n !== null && Number.isInteger(n) && n === field.value;
+  }
+  if(field.kind === "number"){
+    const n = parseNumber(raw);
+    return n !== null && Math.abs(n - field.value) < 1e-9;
+  }
+  if(field.kind === "expression"){
+    const parsed = parseLinearExpression(raw);
+    return !!parsed && parsed.coeff === field.coeff && parsed.constant === field.constant;
+  }
+  if(field.kind === "choice"){
+    return String(raw) === String(field.answerIndex);
+  }
+  return false;
+}
+function fieldHint(field){
+  if(field.kind === "choice") return "Select one option.";
+  if(field.kind === "integer") return "Enter an exact positive whole-number term position. Ordinal text such as 'th' is ignored.";
+  if(field.kind === "expression") return "Enter a simplified expression in n, for example 3n + 2. Equivalent simple linear forms are accepted.";
+  return "Enter an exact number. Simple text such as 'term' is ignored if there is only one number.";
+}
+
+function renderPromptLine(line){
+  if(typeof line === "string") return `<div class="prompt-line">${escapeHtml(line)}</div>`;
+  if(!line || typeof line !== "object") return "";
+  if(line.kind === "sequence"){
+    const prefix = line.label ? `<span>${escapeHtml(line.label)}: </span>` : "";
+    return `<div class="exam-sequence">${prefix}${line.values.map(v=>escapeHtml(String(v))).join(", ")}</div>`;
+  }
+  if(line.kind === "rule"){
+    return `<div class="exam-rule">${escapeHtml(line.text)}</div>`;
+  }
+  if(line.kind === "context"){
+    return `<div class="exam-context">${escapeHtml(line.text)}</div>`;
+  }
+  if(line.kind === "two-sequence"){
+    return `<div class="two-sequence">
+      <div class="exam-sequence"><span>Sequence A: </span>${line.sequenceA.map(v=>escapeHtml(String(v))).join(", ")}</div>
+      <div class="exam-sequence"><span>Sequence B: </span>${line.sequenceB.map(v=>escapeHtml(String(v))).join(", ")}</div>
+    </div>`;
+  }
+  return "";
+}
+function renderPromptLines(lines){
+  return (lines || []).map(renderPromptLine).join("");
+}
+
+function renderNotes(){
+  const host = byId("notesBox");
+  const sections = [
+    ["Teacher-facing A34 notes", META.teacherNotes],
+    ["Full-bank / generated-paper notes", META.fullBankRule],
+    ["RNG / generator notes", META.rngNotes],
+    ["Dynamic generator validation", META.dynamicValidationNotes],
+    ["Tool / delivery notes", META.toolNotes]
+  ];
+  host.innerHTML = sections.map(([title, items], idx) =>
+    `<details class="note-panel"${idx===0 ? " open":""}><summary>${escapeHtml(title)}</summary><div class="note-body">${items.map(t=>`<p>${escapeHtml(t)}</p>`).join("")}</div></details>`
+  ).join("");
+}
+
+function renderField(question, sectionIndex, itemIndex, field){
+  const key = stableKey(question.key, sectionIndex, itemIndex);
+  const qs = questionState(question.key);
+
+  if(field.kind === "number" || field.kind === "integer" || field.kind === "expression"){
+    return `
+      <div class="answer-area">
+        <div class="answer-row">
+          <label for="${key}">${escapeHtml(field.label)}:</label>
+          <input id="${key}" class="answer-input" type="text" inputmode="text" value="${escapeHtml(qs.responses[key] || "")}" placeholder="answer">
+        </div>
+        <div class="answer-hint">${escapeHtml(fieldHint(field))}</div>
+        <div class="part-feedback" id="status_${key}"></div>
+      </div>
+    `;
+  }
+
+  if(field.kind === "choice"){
+    return `
+      <div class="answer-area">
+        <div class="answer-row"><label>${escapeHtml(field.label)}:</label></div>
+        <div class="choice-group" id="cg_${key}">
+          ${field.options.map((opt, idx) => `
+            <label class="choice-row">
+              <input type="radio" name="${key}" value="${idx}" ${String(qs.responses[key])===String(idx) ? "checked":""}>
+              <span>${escapeHtml(opt)}</span>
+            </label>
+          `).join("")}
+        </div>
+        <div class="answer-hint">${escapeHtml(fieldHint(field))}</div>
+        <div class="part-feedback" id="status_${key}"></div>
+      </div>
+    `;
+  }
+
+  return "";
+}
+
+function renderQuestion(){
+  const question = currentQuestion();
+  const host = byId("questionHost");
+  host.innerHTML = `
+    <div class="question-head">
+      <h2>${escapeHtml(question.id)}<span class="badge">${question.marksTotal} marks</span><span class="variant-badge">generated variant ${question.variant}</span></h2>
+    </div>
+  `;
+
+  question.sections.forEach((sec, sectionIndex) => {
+    const secTotal = sec.items.reduce((s,it)=>s+it.marks,0);
+    const card = document.createElement("div");
+    card.className = "section-card";
+
+    let html = `
+      <div class="section-top">
+        <div class="section-label">${escapeHtml(sec.label || "Question")}</div>
+        <div class="section-total">[${secTotal}]</div>
+      </div>
+      ${sec.intro.length ? `<div class="section-intro">${renderPromptLines(sec.intro)}</div>` : ""}
+    `;
+
+    sec.items.forEach((it, itemIndex) => {
+      const label = sec.label ? `${sec.label}${it.label || ""}` : (it.label || "Question");
+      html += `
+        <div class="subtask-card">
+          <div class="subtask-top">
+            <div class="subtask-label">${escapeHtml(label)}</div>
+            <div class="subtask-marks">[${it.marks}]</div>
+          </div>
+          <div class="subtask-prompt">${renderPromptLines(it.promptLines)}</div>
+          ${renderField(question, sectionIndex, itemIndex, it.field)}
+        </div>
+      `;
+    });
+
+    card.innerHTML = html;
+    host.appendChild(card);
+  });
+
+  bindInputs(question);
+  applyState(question);
+  updateCounter();
+}
+
+function bindInputs(question){
+  const qs = questionState(question.key);
+  const lockedByAssessment = qs.assessmentSubmitted;
+  const inputLocked = qs.revealed || lockedByAssessment;
+
+  question.sections.forEach((sec, sectionIndex) => {
+    sec.items.forEach((it, itemIndex) => {
+      const key = stableKey(question.key, sectionIndex, itemIndex);
+
+      if(it.field.kind === "number" || it.field.kind === "integer" || it.field.kind === "expression"){
+        const el = byId(key);
+        if(el){
+          el.disabled = inputLocked;
+          el.addEventListener("input", () => {
+            if(inputLocked) return;
+            const qsNow = questionState(question.key);
+            qsNow.responses[key] = el.value;
+            STATE.responses[question.key] = qsNow.responses;
+            STATE.checked[question.key] = false;
+            STATE.revealed[question.key] = false;
+            STATE.lastCheckedScore[question.key] = null;
+            applyState(question);
+          });
+        }
+      } else if(it.field.kind === "choice"){
+        const group = byId("cg_" + key);
+        if(group){
+          group.querySelectorAll('input[type="radio"]').forEach(r => {
+            r.disabled = inputLocked;
+            r.addEventListener("change", () => {
+              if(inputLocked) return;
+              const qsNow = questionState(question.key);
+              qsNow.responses[key] = r.value;
+              STATE.responses[question.key] = qsNow.responses;
+              STATE.checked[question.key] = false;
+              STATE.revealed[question.key] = false;
+              STATE.lastCheckedScore[question.key] = null;
+              applyState(question);
+            });
+          });
+        }
+      }
+    });
+  });
+}
+
+function setChoiceDisabledStyle(group){
+  if(!group) return;
+  const disabled = Array.from(group.querySelectorAll('input[type="radio"]')).some(r => r.disabled);
+  group.querySelectorAll('.choice-row').forEach(row => {
+    row.classList.toggle("disabled", disabled);
+  });
+}
+
+function applyState(question){
+  const qs = questionState(question.key);
+  const assessmentSubmittedNow = qs.assessmentSubmitted;
+
+  question.sections.forEach((sec, sectionIndex) => {
+    sec.items.forEach((it, itemIndex) => {
+      const key = stableKey(question.key, sectionIndex, itemIndex);
+      const status = byId(`status_${key}`);
+      if(!status) return;
+      status.className = "part-feedback";
+
+      if(it.field.kind === "number" || it.field.kind === "integer" || it.field.kind === "expression"){
+        const el = byId(key);
+        if(!el) return;
+        el.classList.remove("field-ok","field-bad");
+        el.disabled = qs.revealed || assessmentSubmittedNow;
+
+        if(qs.revealed){
+          el.value = it.field.display;
+          el.classList.add("field-ok");
+          status.classList.add("good");
+          status.textContent = "Answer shown.";
+          return;
+        }
+
+        if(assessmentSubmittedNow){
+          status.textContent = "Submitted.";
+          return;
+        }
+
+        if(qs.checked){
+          const ok = isCorrect(it.field, qs.responses[key]);
+          if(ok){
+            el.classList.add("field-ok");
+            status.classList.add("good");
+            status.textContent = `Correct: ${it.marks}/${it.marks}`;
+          } else {
+            el.classList.add("field-bad");
+            status.classList.add("bad");
+            status.textContent = qs.scoreLocked ? `Practice check only: 0/${it.marks} (score locked)` : `Not correct yet: 0/${it.marks}`;
+          }
+        }
+      } else if(it.field.kind === "choice"){
+        const group = byId("cg_" + key);
+        if(!group) return;
+        group.classList.remove("choice-box-ok","choice-box-bad");
+        group.querySelectorAll('input[type="radio"]').forEach(r => {
+          r.disabled = qs.revealed || assessmentSubmittedNow;
+        });
+        setChoiceDisabledStyle(group);
+
+        if(qs.revealed){
+          group.querySelectorAll('input[type="radio"]').forEach((r, idx) => {
+            r.checked = idx === it.field.answerIndex;
+          });
+          group.classList.add("choice-box-ok");
+          status.classList.add("good");
+          status.textContent = "Answer shown.";
+          return;
+        }
+
+        if(assessmentSubmittedNow){
+          status.textContent = "Submitted.";
+          return;
+        }
+
+        if(qs.checked){
+          const ok = isCorrect(it.field, qs.responses[key]);
+          if(ok){
+            group.classList.add("choice-box-ok");
+            status.classList.add("good");
+            status.textContent = `Correct: ${it.marks}/${it.marks}`;
+          } else {
+            group.classList.add("choice-box-bad");
+            status.classList.add("bad");
+            status.textContent = qs.scoreLocked ? `Practice check only: 0/${it.marks} (score locked)` : `Not correct yet: 0/${it.marks}`;
+          }
+        }
+      }
+    });
+  });
+
+  const total = totalAvailable();
+  const score = totalScore();
+  const modeText = qs.mode === "assessment" ? "Assessment" : "Practice";
+
+  if(qs.revealed){
+    byId("resultPanel").innerHTML = `
+      <p><span class="result-strong">${escapeHtml(question.id)}</span> answers revealed.</p>
+      <p class="muted">This generated question is now score-locked. Revealed answers will not add marks to either score mode.</p>
+      <p class="muted">${modeText} score: ${score} / ${total}</p>
+    `;
+  } else if(qs.assessmentSubmitted){
+    byId("resultPanel").innerHTML = `
+      <p><span class="result-strong">${escapeHtml(question.id)}</span> submitted in assessment mode: <span class="result-strong">${qs.assessmentScore} / ${question.marksTotal}</span></p>
+      <p class="muted">Inputs are locked for this generated question. Field-by-field correctness is hidden until answers are revealed.</p>
+      <p class="muted">${modeText} score: ${score} / ${total}</p>
+    `;
+  } else if(qs.checked && qs.lastChecked != null){
+    if(qs.scoreLocked){
+      byId("resultPanel").innerHTML = `
+        <p><span class="result-strong">${escapeHtml(question.id)}</span> practice check: <span class="result-strong">${qs.lastChecked} / ${question.marksTotal}</span></p>
+        <p class="muted">This generated question is score-locked because answers were revealed earlier. The ${modeText.toLowerCase()} score has not increased.</p>
+        <p class="muted">${modeText} score: ${score} / ${total}</p>
+      `;
+    } else {
+      byId("resultPanel").innerHTML = `
+        <p><span class="result-strong">${escapeHtml(question.id)}</span> practice check: <span class="result-strong">${qs.lastChecked} / ${question.marksTotal}</span></p>
+        <p class="muted">Practice mode keeps the best score for this generated question after repeated checks.</p>
+        <p class="muted">Practice score: ${score} / ${total}</p>
+      `;
+    }
+  } else if(qs.scoreLocked){
+    byId("resultPanel").innerHTML = `
+      <p><span class="result-strong">${escapeHtml(question.id)}</span> is score-locked because answers were revealed earlier.</p>
+      <p class="muted">You may clear and re-enter answers for practice feedback, but this generated question can no longer add marks in either mode.</p>
+      <p class="muted">${modeText} score: ${score} / ${total}</p>
+    `;
+  } else {
+    if(qs.mode === "assessment"){
+      byId("resultPanel").innerHTML = `
+        <p><span class="result-strong">${escapeHtml(question.id)}</span> is ready in assessment mode.</p>
+        <p class="muted">You get one submit for this generated question. Field-by-field correctness will be hidden until answers are revealed.</p>
+        <p class="muted">Assessment score: ${score} / ${total}</p>
+      `;
+    } else {
+      byId("resultPanel").innerHTML = `
+        <p><span class="result-strong">${escapeHtml(question.id)}</span> is ready in practice mode.</p>
+        <p class="muted">Enter answers, then use Check answers. Repeated checks are allowed in practice mode. Use Random to generate a new numerical variant.</p>
+        <p class="muted">Practice score: ${score} / ${total}</p>
+      `;
+    }
+  }
+}
+
+function collectCurrentScore(question, qs){
+  let total = 0;
+  question.sections.forEach((sec, sectionIndex) => {
+    sec.items.forEach((it, itemIndex) => {
+      const key = stableKey(question.key, sectionIndex, itemIndex);
+      if(it.field.kind === "number" || it.field.kind === "integer" || it.field.kind === "expression"){
+        const el = byId(key);
+        const raw = el ? el.value : qs.responses[key];
+        qs.responses[key] = raw;
+        if(isCorrect(it.field, raw)) total += it.marks;
+      } else if(it.field.kind === "choice"){
+        if(isCorrect(it.field, qs.responses[key])) total += it.marks;
+      }
+    });
+  });
+  STATE.responses[question.key] = qs.responses;
+  return total;
+}
+
+function markCurrent(){
+  const question = currentQuestion();
+  const qs = questionState(question.key);
+
+  if(qs.revealed || qs.scoreLocked || qs.revealedOnce){
+    STATE.checked[question.key] = true;
+    STATE.scoreLocked[question.key] = true;
+    STATE.lastCheckedScore[question.key] = collectCurrentScore(question, qs);
+    applyState(question);
+    updateCounter();
+    return;
+  }
+
+  if(qs.mode === "assessment"){
+    if(qs.assessmentSubmitted){
+      byId("resultPanel").innerHTML = `
+        <p><span class="result-strong">${escapeHtml(question.id)}</span> has already been submitted in assessment mode.</p>
+        <p class="muted">Assessment mode allows one submit per generated question. Use Reveal answers to review, or choose another question.</p>
+        <p class="muted">Assessment score: ${totalScore()} / ${totalAvailable()}</p>
+      `;
+      return;
+    }
+    const total = collectCurrentScore(question, qs);
+    STATE.assessmentScoreByQuestion[question.key] = total;
+    STATE.assessmentSubmitted[question.key] = true;
+    STATE.checked[question.key] = true;
+    STATE.lastCheckedScore[question.key] = total;
+    applyState(question);
+    updateCounter();
+    return;
+  }
+
+  if(qs.assessmentSubmitted){
+    byId("resultPanel").innerHTML = `
+      <p><span class="result-strong">${escapeHtml(question.id)}</span> has already been submitted in assessment mode.</p>
+      <p class="muted">Practice checks are disabled for this generated question so the submitted response remains intact. Choose another question, or use Reveal answers to review.</p>
+      <p class="muted">Practice score: ${totalScore()} / ${totalAvailable()}</p>
+    `;
+    return;
+  }
+
+  const total = collectCurrentScore(question, qs);
+  STATE.checked[question.key] = true;
+  STATE.lastCheckedScore[question.key] = total;
+  STATE.practiceBestScoreByQuestion[question.key] = Math.max(STATE.practiceBestScoreByQuestion[question.key] || 0, total);
+
+  applyState(question);
+  updateCounter();
+}
+
+function revealCurrent(){
+  const question = currentQuestion();
+  STATE.revealedOnce[question.key] = true;
+  STATE.scoreLocked[question.key] = true;
+  STATE.revealed[question.key] = true;
+  STATE.checked[question.key] = false;
+  STATE.lastCheckedScore[question.key] = null;
+  applyState(question);
+  updateCounter();
+}
+
+function clearCurrent(){
+  const question = currentQuestion();
+  if(STATE.assessmentSubmitted[question.key]){
+    byId("resultPanel").innerHTML = `
+      <p><span class="result-strong">${escapeHtml(question.id)}</span> has been submitted in assessment mode.</p>
+      <p class="muted">Clear answers is disabled for assessment-submitted generated questions so the submitted response remains intact.</p>
+      <p class="muted">${currentMode() === "assessment" ? "Assessment" : "Practice"} score: ${totalScore()} / ${totalAvailable()}</p>
+    `;
+    return;
+  }
+
+  const wasRevealedOnce = !!STATE.revealedOnce[question.key];
+  STATE.responses[question.key] = {};
+  STATE.checked[question.key] = false;
+  STATE.revealed[question.key] = false;
+  STATE.lastCheckedScore[question.key] = null;
+
+  if(wasRevealedOnce){
+    STATE.scoreLocked[question.key] = true;
+  } else {
+    STATE.scoreLocked[question.key] = false;
+  }
+
+  renderQuestion();
+}
+
+function currentQuestion(){
+  if(currentViewMode() === "selected"){
+    const key = byId("qSel").value;
+    const selected = selectedQuizQuestions();
+    return selected.find(qObj => qObj.key === key) || selected[0] || allGeneratedQuestions()[0];
+  }
+  const mark = byId("markSel").value;
+  const rawIdx = byId("qSel").value;
+  const idx = Number.isFinite(Number(rawIdx)) ? Number(rawIdx) : 0;
+  return CURRENT_BANK[mark][idx] || CURRENT_BANK[mark][0];
+}
+
+function updateCounter(){
+  const modeText = currentMode() === "assessment" ? "Assessment" : "Practice";
+  if(currentViewMode() === "selected"){
+    const selected = selectedQuizQuestions();
+    const key = byId("qSel").value;
+    const idx = Math.max(0, selected.findIndex(qObj => qObj.key === key));
+    byId("counter").textContent = `Selected quiz question ${idx + 1} of ${selected.length} • ${modeText} score ${totalScore()} / ${totalAvailable()}`;
+  } else {
+    const mark = byId("markSel").value;
+    const idx = Number(byId("qSel").value) + 1;
+    const totalInBand = TEMPLATES[mark].length;
+    byId("counter").textContent = `Question ${idx} of ${totalInBand} in the ${mark}-mark section • ${modeText} score ${totalScore()} / ${totalAvailable()}`;
+  }
+  updateGenerationControls();
+}
+
+function renderSelectors(){
+  const markSel = byId("markSel");
+  const qSel = byId("qSel");
+
+  if(currentViewMode() === "selected"){
+    markSel.disabled = true;
+    const selected = selectedQuizQuestions();
+    const keepKey = qSel.value;
+    qSel.innerHTML = selected.map((qObj, idx) => `<option value="${escapeHtml(qObj.key)}">${idx + 1}. ${escapeHtml(qObj.id)}</option>`).join("");
+    qSel.value = selected.some(qObj => qObj.key === keepKey) ? keepKey : (selected[0] ? selected[0].key : "");
+    updateGenerationControls();
+    return;
+  }
+
+  markSel.disabled = false;
+  const keepMark = markSel.value || "1";
+  const markKeys = Object.keys(TEMPLATES).sort((a,b)=>Number(a)-Number(b));
+  markSel.innerHTML = markKeys.map(m => `<option value="${m}">${m} mark${m==="1"?"":"s"}</option>`).join("");
+  markSel.value = markKeys.includes(keepMark) ? keepMark : markKeys[0];
+
+  const keepQ = /^\d+$/.test(qSel.value || "") ? qSel.value : "0";
+  const list = TEMPLATES[markSel.value];
+  qSel.innerHTML = list.map((template, idx) => `<option value="${idx}">${escapeHtml(template.id)}</option>`).join("");
+  qSel.value = Number(keepQ) < list.length ? keepQ : "0";
+  updateGenerationControls();
+}
+
+function syncQuestion(){
+  renderSelectors();
+  renderQuestion();
+}
+
+function stepQuestion(delta){
+  const qSel = byId("qSel");
+  if(currentViewMode() === "selected"){
+    const selected = selectedQuizQuestions();
+    if(!selected.length) return;
+    let idx = selected.findIndex(qObj => qObj.key === qSel.value);
+    if(idx < 0) idx = 0;
+    idx = (idx + delta + selected.length) % selected.length;
+    qSel.value = selected[idx].key;
+    renderQuestion();
+    return;
+  }
+
+  const mark = byId("markSel").value;
+  const list = TEMPLATES[mark];
+  let idx = Number(qSel.value);
+  idx = (idx + delta + list.length) % list.length;
+  qSel.value = String(idx);
+  renderQuestion();
+}
+
+function randomQuestion(){
+  if(currentViewMode() === "selected"){
+    byId("resultPanel").innerHTML = `
+      <p><span class="result-strong">Random is disabled in Selected quiz view.</span></p>
+      <p class="muted">Use Generate selected quiz to build a new capped selection, or switch to Full bank view to regenerate one numerical template variant.</p>
+      <p class="muted">Practice score: ${totalScore()} / ${totalAvailable()}</p>
+    `;
+    updateGenerationControls();
+    return;
+  }
+
+  if(generationDisabled()){
+    updateGenerationControls();
+    byId("resultPanel").innerHTML = `
+      <p><span class="result-strong">Random generation is disabled.</span></p>
+      <p class="muted">Generation is disabled once assessment mode begins, so assessment questions cannot be regenerated.</p>
+      <p class="muted">${currentMode() === "assessment" ? "Assessment" : "Practice"} score: ${totalScore()} / ${totalAvailable()}</p>
+    `;
+    return;
+  }
+
+  if(anyAssessmentSubmissionExists()){
+    updateGenerationControls();
+    byId("resultPanel").innerHTML = `
+      <p><span class="result-strong">Random generation is blocked.</span></p>
+      <p class="muted">At least one generated question has already been submitted in assessment mode, so the generated set is locked.</p>
+      <p class="muted">Practice score: ${totalScore()} / ${totalAvailable()}</p>
+    `;
+    return;
+  }
+
+  const mark = byId("markSel").value;
+  const list = TEMPLATES[mark];
+  const available = list.map((_, idx) => idx).filter(idx => !slotHasAssessmentSubmission(mark, idx));
+  if(!available.length){
+    byId("resultPanel").innerHTML = `
+      <p><span class="result-strong">No practice-safe slot is available to regenerate in this mark band.</span></p>
+      <p class="muted">Assessment-submitted generated questions cannot be regenerated because their submitted responses and scores must remain intact.</p>
+      <p class="muted">Practice score: ${totalScore()} / ${totalAvailable()}</p>
+    `;
+    return;
+  }
+
+  const idx = pick(available);
+  byId("qSel").value = String(idx);
+  const qNew = regenerateSlot(mark, idx);
+  refreshSelectedQuizSelection();
+  renderQuestion();
+  byId("resultPanel").innerHTML = `
+    <p><span class="result-strong">${escapeHtml(qNew.id)}</span> regenerated.</p>
+    <p class="muted">A new numerical variant has been generated from the ${mark}-mark template. This is not just selecting a fixed stored question.</p>
+    <p class="muted">Practice score: ${totalScore()} / ${totalAvailable()}</p>
+  `;
+}
+
+function regenerateAllQuestions(){
+  if(generationDisabled()){
+    updateGenerationControls();
+    byId("resultPanel").innerHTML = `
+      <p><span class="result-strong">Regenerate all is disabled.</span></p>
+      <p class="muted">The generated set is frozen once assessment mode begins. Start a fresh page/session to generate a new assessment set.</p>
+      <p class="muted">${currentMode() === "assessment" ? "Assessment" : "Practice"} score: ${totalScore()} / ${totalAvailable()}</p>
+    `;
+    return;
+  }
+
+  if(anyAssessmentSubmissionExists()){
+    byId("resultPanel").innerHTML = `
+      <p><span class="result-strong">Regenerate all is blocked because at least one generated question has an assessment submission.</span></p>
+      <p class="muted">Submitted assessment responses and scores must remain intact. Start a fresh page/session to generate a new assessment set.</p>
+      <p class="muted">Practice score: ${totalScore()} / ${totalAvailable()}</p>
+    `;
+    return;
+  }
+
+  Object.keys(CURRENT_BANK).forEach(mark => {
+    (CURRENT_BANK[mark] || []).forEach(qObj => {
+      if(qObj && qObj.key) resetStateForKey(qObj.key);
+    });
+    CURRENT_BANK[mark] = [];
+  });
+  generateInitialBank();
+  refreshSelectedQuizSelection();
+  renderSelectors();
+  renderQuestion();
+  byId("resultPanel").innerHTML = `
+    <p><span class="result-strong">All generated variants refreshed.</span></p>
+    <p class="muted">A new full set of numerical variants has been generated for teacher preparation or practice mode. Switch to assessment mode to freeze this set for students.</p>
+    <p class="muted">Practice score: ${totalScore()} / ${totalAvailable()}</p>
+  `;
+}
+
+function generateSelectedQuiz(){
+  if(generationDisabled()){
+    updateGenerationControls();
+    byId("resultPanel").innerHTML = `
+      <p><span class="result-strong">Generate selected quiz is disabled.</span></p>
+      <p class="muted">Selected quiz generation is disabled once assessment mode begins, so assessed question selections cannot be changed.</p>
+      <p class="muted">${currentMode() === "assessment" ? "Assessment" : "Practice"} score: ${totalScore()} / ${totalAvailable()}</p>
+    `;
+    return;
+  }
+
+  refreshSelectedQuizSelection();
+  STATE.viewMode = "selected";
+  const viewSel = byId("viewSel");
+  if(viewSel) viewSel.value = "selected";
+  renderSelectors();
+  renderQuestion();
+  byId("resultPanel").innerHTML = `
+    <p><span class="result-strong">Selected quiz generated.</span></p>
+    <p class="muted">The question dropdown now shows the selected quiz only, built from capped coverage rules using latestSelectedQuizKeys.</p>
+    <p class="muted">Practice score: ${totalScore()} / ${totalAvailable()}</p>
+  `;
+}
+
+function init(){
+  byId("title").textContent = META.title;
+  byId("subtitle").textContent = META.subtitle;
+  generateInitialBank();
+  refreshSelectedQuizSelection();
+  renderNotes();
+  renderSelectors();
+  renderQuestion();
+  updateGenerationControls();
+
+  byId("markSel").addEventListener("change", () => {
+    byId("qSel").value = "0";
+    syncQuestion();
+  });
+  byId("qSel").addEventListener("change", renderQuestion);
+  byId("modeSel").addEventListener("change", () => {
+    STATE.mode = byId("modeSel").value;
+    if(STATE.mode === "assessment") STATE.assessmentStarted = true;
+    renderQuestion();
+    updateGenerationControls();
+    if(STATE.mode === "assessment"){
+      byId("resultPanel").innerHTML = `
+        <p><span class="result-strong">Assessment mode started.</span></p>
+        <p class="muted">The generated variants and current view selection are now locked. Random, Regenerate all and Generate selected quiz are disabled for assessment safety.</p>
+        <p class="muted">Assessment score: ${totalScore()} / ${totalAvailable()}</p>
+      `;
+    }
+  });
+  byId("viewSel").addEventListener("change", () => {
+    STATE.viewMode = byId("viewSel").value;
+    renderSelectors();
+    renderQuestion();
+  });
+  byId("prevBtn").addEventListener("click", () => stepQuestion(-1));
+  byId("nextBtn").addEventListener("click", () => stepQuestion(1));
+  byId("randomBtn").addEventListener("click", randomQuestion);
+  byId("regenerateAllBtn").addEventListener("click", regenerateAllQuestions);
+  byId("generateSelectedBtn").addEventListener("click", generateSelectedQuiz);
+  byId("clearAnswersBtn").addEventListener("click", clearCurrent);
+  byId("checkBtn").addEventListener("click", markCurrent);
+  byId("revealBtn").addEventListener("click", revealCurrent);
+}
+
+window.addEventListener("DOMContentLoaded", init);
+})();
+</script>
+</body>
+</html>
